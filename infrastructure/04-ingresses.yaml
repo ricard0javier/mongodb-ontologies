@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: mongodb-ontologies
+  namespace: demos
+spec:
+  entryPoints:
+    - web
+    - websecure
+  routes:
+    - match: Host("mongodb-ontologies.ricardovz.com")
+      kind: Rule
+      services:
+        - name: mongodb-ontologies
+          port: 3000

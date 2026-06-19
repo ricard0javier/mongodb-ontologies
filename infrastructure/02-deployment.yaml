@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongodb-ontologies
+  namespace: demos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mongodb-ontologies
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mongodb-ontologies
+    spec:
+      imagePullSecrets:
+        - name: regcred
+      containers:
+        - image: gitea.ricardovz.com/ricardovz/mongodb-ontologies-demo:latest
+          imagePullPolicy: Always
+          name: backend
+          envFrom:
+            - secretRef:
+                name: mongodb-ontologies
+            - configMapRef:
+                name: mongodb-ontologies
+          ports:
+            - containerPort: 3000
+              name: port
+              protocol: TCP

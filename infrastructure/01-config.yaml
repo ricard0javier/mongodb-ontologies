@@ -1,0 +1,17 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: mongodb-ontologies
+  namespace: demos
+data:
+  NODE_ENV: production
+  MONGODB_DATABASE: demo_ontologies
+---
+kind: Secret
+apiVersion: v1
+metadata:
+  name: mongodb-ontologies
+  namespace: demos
+type: Opaque
+data:
+  MONGODB_URI: UkVQTEFDRV9NRQ==
